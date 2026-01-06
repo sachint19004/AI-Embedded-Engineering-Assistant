@@ -18,16 +18,16 @@ DB_FAISS_PATH = os.path.join(BASE_DIR, "faiss_index")
 def get_database():
     global db
     if db is None:
-        print(f"--- 🧠 Looking for Brain at: {DB_FAISS_PATH} ---")
+        print(f"---  Looking for Brain at: {DB_FAISS_PATH} ---")
         try:
             embeddings = HuggingFaceEmbeddings(
                 model_name='sentence-transformers/all-MiniLM-L6-v2',
                 model_kwargs={'device': 'cpu'}
             )
             db = FAISS.load_local(DB_FAISS_PATH, embeddings, allow_dangerous_deserialization=True)
-            print("✅ Brain Loaded! Ready to answer.")
+            print("Brain Loaded! Ready to answer.")
         except Exception as e:
-            print(f"⚠️ CRITICAL ERROR: Could not load database at {DB_FAISS_PATH}")
+            print(f" CRITICAL ERROR: Could not load database at {DB_FAISS_PATH}")
             print(f"Error details: {e}")
             return None
     return db
